@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; color: #222; }
+        h1   { color: #1F4E79; }
+        table { border-collapse: collapse; width: 100%; margin-top: 1em; }
+        th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; font-size: 13px; }
+        th   { background: #EAF1F8; color: #1F4E79; }
+        form { margin-top: 1em; }
+        input[type=text] { padding: 6px; }
+        button { padding: 6px 14px; background: #1F4E79; color: white; border: 0; cursor: pointer; }
+        .err { color: #B71C1C; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>User Registration</h1>
+
+    <form th:action="@{/view/users}" method="post">
+        <label>Name (lowercase a&ndash;z, no shared letters):</label>
+        <input type="text" name="name" required/>
+        <button type="submit">Register</button>
+    </form>
+
+    <div th:if="${error}" class="err" th:text="${error}"></div>
+
+    <h2>Registered users</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th><th>Name</th><th>Registered at</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.id}"></td>
+                <td th:text="${u.name}"></td>
+                <td th:text="${u.registeredAt}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p style="margin-top:2em;color:#555;font-size:12px">
+        Or use the REST API via <a th:href="@{/swagger}">Swagger</a>.
+    </p>
+</body>
+</html>
